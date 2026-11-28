@@ -22,6 +22,31 @@ def close(s: list[int], k: int) -> int:
             count += 1
     return count
 
+def close_2ed(s: list[int], k: int) -> int | None:
+    if (k < 0):
+        return None
+
+    index, count = 0, 0
+    for element in s:
+        if (abs(element - index) <= k):
+            count += 1
+
+        index += 1
+    return count
+
+def close_3ed(s: list[int], k: int) -> int | None:
+    if (k < 0):
+        return
+
+    index_list = list(range(len(s)))
+    count = 0
+    for i in range(len(s)):
+        if (abs(s[i] - index_list[i]) <= k):
+            count += 1
+
+    return count
+    
+
 
 def close_list(s: list[int], k: int) -> list[int]:
     """Return a list of the elements of s that are within k of their index.
@@ -165,3 +190,28 @@ def count_digit(n, digit):
     else:
         return count_digit(n // 10, digit)
 
+
+
+def memory(x, index):
+    def get_memory(query):
+        if (index == query):
+            return x
+
+    return get_memory
+
+def list():
+    index = -1
+    def add_list(x):
+        nonlocal index
+        index += 1
+        return memory(x, index)
+
+    return add_list
+
+def new_list(query, val):
+    index = 1
+    if (query == index):
+        return val
+
+    def new()
+    
